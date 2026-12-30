@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --ink: #1a1817;
+  --soft: #77716e;
+  --floor: #4b4341; /* the studio floor at the lower edge of front.webp and rear.webp */
+  --side: clamp(20px, 4.4vw, 88px);
+  --gap: clamp(12px, 1.7vw, 32px);
+  --rest: clamp(64px, 8.4vw, 160px);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 400 17px/1.75 var(--font-suit), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  letter-spacing: -0.012em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2 {
+  font-size: clamp(34px, 4vw, 72px);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.035em;
+}
+h2 { line-height: 1.15; }
+
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  height: 50px;
+  padding: 0 24px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 0.25s;
+}
+.open:hover { background: #4d4542; }
+
+/* top line, on the studio wall */
+body > header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(14px, 1.7vw, 30px) var(--side);
+  color: #fff;
+}
+.mark { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; }
+nav { display: flex; gap: clamp(20px, 2.6vw, 44px); font-size: 16px; font-weight: 500; }
+nav a, .mark { padding: 8px 0; }
+nav a { opacity: 0.86; transition: opacity 0.25s; }
+nav a:hover { opacity: 1; }
+
+/* the car alone in the dark studio: front at the start, rear at the end */
+.stage { position: relative; height: 100svh; min-height: 560px; background: var(--floor); color: #fff; overflow: hidden; }
+.view { position: absolute; inset: 0; }
+.view img { object-fit: cover; }
+/* words stay readable on the floor; a fine grain keeps the dark wall free of steps */
+.view::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(transparent 55%, #3f3835cc), url("/cars/grain.png") 0 0 / 160px; }
+.words {
+  position: absolute;
+  z-index: 2;
+  inset: auto var(--side) clamp(28px, 4vw, 72px);
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 28px 40px;
+}
+.stage .open { background: #fff; color: var(--ink); }
+.stage .open:hover { background: #e4dedb; }
+.now { display: flex; align-items: center; gap: 24px; }
+.mail { display: inline-block; margin-top: 14px; font-size: clamp(20px, 1.7vw, 28px); font-weight: 500; letter-spacing: -0.02em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
+.mail:hover { text-decoration-thickness: 2px; }
+
+/* the one motion of the page: the lamps come on */
+.lamps { animation: lamps 1.6s 0.7s cubic-bezier(0.3, 0, 0.2, 1) both; }
+@keyframes lamps { from { opacity: 0; } }
+
+/* everything below stands on one axis, the middle of the page */
+.halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.inset { padding: 0 var(--side); }
+.intro { padding: clamp(96px, 12vw, 224px) var(--side) clamp(56px, 6vw, 112px); }
+.intro p { max-width: 27em; text-wrap: pretty; font-size: clamp(17px, 1.32vw, 22px); line-height: 1.7; }
+.intro .soft { margin-top: 0.9em; font-size: 16px; color: var(--soft); }
+.intro .open { margin-top: 32px; }
+
+article > * + * { margin-top: var(--rest); }
+article > .intro + * { margin-top: 0; }
+
+.wide, .tall { position: relative; overflow: hidden; background: #b1a8a4; }
+.wide { aspect-ratio: 16 / 9; }
+.tall { aspect-ratio: 4 / 5; }
+.wide img, .tall img { object-fit: cover; }
+figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--soft); }
+
+.paints ul { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 16px; font-size: 15px; line-height: 1.5; text-align: center; color: var(--soft); }
+
+#services { padding-bottom: clamp(96px, 12vw, 224px); }
+.lists h3 { font-size: 16px; font-weight: 400; color: var(--soft); }
+.lists ul { margin-top: 12px; font-size: clamp(18px, 1.5vw, 25px); font-weight: 500; line-height: 1.95; letter-spacing: -0.02em; }
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 40px;
+  padding: 26px var(--side) 34px;
+  background: var(--floor);
+  color: #ffffffc4;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* upright screens: the whole car first, the words on the floor below it */
+@media (max-aspect-ratio: 1/1) {
+  .stage { height: auto; min-height: 0; }
+  .view { position: relative; height: min(125vw, 74svh); mask-image: linear-gradient(#000 82%, transparent); }
+  .words { position: relative; inset: auto; padding: 8px var(--side) 40px; }
+}
+
+@media (max-width: 760px) {
+  .words { flex-direction: column; align-items: start; }
+  .now { flex-wrap: wrap; gap: 14px 20px; }
+  .halves { grid-template-columns: minmax(0, 1fr); }
+  .intro { gap: 24px; }
+  .halves.inset { gap: 36px; }
+  .lists { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
+  .paints ul { display: block; padding: 0 var(--side); text-align: left; }
+  .paints li { display: inline; }
+  .paints li + li::before { content: ", "; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .lamps { animation: none; }
 }

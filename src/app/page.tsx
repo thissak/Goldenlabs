@@ -1,166 +1,119 @@
+import Image from "next/image";
+
+const LEXUS = "https://car.goldenlabs.dev/lexus";
+const MAIL = "hello@goldenlabs.dev";
+
+const FULL = "100vw";
+const HALF = "(max-width: 760px) 100vw, 48vw";
+
+// from the front bumper to the rear one, as in paints.webp
+const PAINTS = ["소닉 티타늄", "소닉 크롬", "화이트 노바", "소닉 코퍼", "소우", "그라파이트 블랙", "소닉 이리듐"];
+
+const SERVICES = [
+  { name: "3D", items: ["실시간 3D 웹 쇼룸", "설계 모델 경량화", "재질과 조명"] },
+  { name: "소프트웨어", items: ["웹 서비스", "iOS·Android 앱", "클라우드 구축과 운영"] },
+];
+
+function Picture({ file, alt, caption, sizes, shape }: { file: string; alt: string; caption?: string; sizes: string; shape: "wide" | "tall" }) {
+  return (
+    <figure>
+      <div className={shape}>
+        <Image src={`/cars/${file}.webp`} alt={alt} fill quality={85} sizes={sizes} />
+      </div>
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+}
+
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-950 to-black text-white">
-      {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="text-xl font-bold">
-            <span className="text-amber-400">Golden</span>
-            <span className="text-white">labs</span>
-          </div>
-          <nav className="hidden md:flex gap-8 text-sm text-slate-400">
-            <a href="#services" className="hover:text-white transition">Services</a>
-            <a href="#about" className="hover:text-white transition">About</a>
-            <a href="#contact" className="hover:text-white transition">Contact</a>
-          </nav>
-          <a
-            href="#contact"
-            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium rounded-lg transition text-sm"
-          >
-            Get in Touch
-          </a>
-        </div>
+    <>
+      <header>
+        <a href="#top" className="mark">Goldenlabs</a>
+        <nav aria-label="페이지 안">
+          <a href="#work">작업</a>
+          <a href="#services">하는 일</a>
+          <a href="#contact">문의</a>
+        </nav>
       </header>
 
-      {/* Hero Section */}
-      <section className="pt-32 pb-20 px-6">
-        <div className="max-w-6xl mx-auto text-center">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-            Building
-            <span className="bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent"> Digital Excellence</span>
-          </h1>
-          <p className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10">
-            We craft innovative software solutions that transform your ideas into powerful, scalable applications.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="#services"
-              className="px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-lg transition"
-            >
-              Our Services
-            </a>
-            <a
-              href="#contact"
-              className="px-8 py-4 border border-slate-700 hover:border-slate-500 rounded-lg transition"
-            >
-              Start a Project
-            </a>
+      <main id="top">
+        <section className="stage first">
+          <div className="view">
+            <Image src="/cars/studio-front-off.webp" alt="" fill preload quality={100} sizes="(max-aspect-ratio: 1/1) 250vw, 100vw" />
+            <Image className="lamps" src="/cars/studio-front.webp" alt="전조등을 켠 소닉 코퍼 색 Lexus ES 500e의 정면" fill preload quality={100} sizes="(max-aspect-ratio: 1/1) 250vw, 100vw" />
           </div>
-        </div>
-      </section>
+          <div className="words">
+            <h1>3D 웹 쇼룸과<br />소프트웨어 제작</h1>
+            <div className="now">
+              <p>Lexus ES 500e 웹 쇼룸</p>
+              <a className="open" href={LEXUS}>쇼룸 열기</a>
+            </div>
+          </div>
+        </section>
 
-      {/* Services Section */}
-      <section id="services" className="py-20 px-6 bg-slate-900/50">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">Our Services</h2>
-          <p className="text-slate-400 text-center mb-12 max-w-xl mx-auto">
-            End-to-end software development tailored to your business needs
-          </p>
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Web Development",
-                description: "Modern, responsive web applications built with cutting-edge technologies.",
-                icon: "🌐",
-              },
-              {
-                title: "Mobile Apps",
-                description: "Native and cross-platform mobile solutions for iOS and Android.",
-                icon: "📱",
-              },
-              {
-                title: "Cloud Solutions",
-                description: "Scalable cloud infrastructure and DevOps automation.",
-                icon: "☁️",
-              },
-            ].map((service, index) => (
-              <div
-                key={index}
-                className="p-6 rounded-xl bg-slate-800/50 border border-slate-700 hover:border-indigo-500/50 transition"
-              >
-                <div className="text-4xl mb-4">{service.icon}</div>
-                <h3 className="text-xl font-semibold mb-2">{service.title}</h3>
-                <p className="text-slate-400">{service.description}</p>
+        <article id="work">
+          <div className="halves intro">
+            <h2>Lexus ES 500e</h2>
+            <div>
+              <p>외장과 실내를 모두 담은 실시간 3D 웹 쇼룸입니다. 차체색을 바꾸고, 네 문을 열고, 원하는 좌석에서 실내를 볼 수 있습니다.</p>
+              <p className="soft">2026년. 모델 경량화, 재질과 조명, 웹 개발. 외장 모델 용량 5.7MB (원본 424MB).</p>
+              <a className="open" href={LEXUS}>쇼룸 열기</a>
+            </div>
+          </div>
+
+          <Picture file="doors" alt="네 문을 모두 연 Lexus ES 500e" sizes={FULL} shape="wide" />
+
+          <div className="halves inset">
+            <Picture file="lamp" alt="Lexus ES 500e의 헤드램프" caption="헤드램프" sizes={HALF} shape="tall" />
+            <Picture file="tail" alt="Lexus ES 500e의 후미등" caption="후미등" sizes={HALF} shape="tall" />
+          </div>
+
+          <div className="paints">
+            <Picture file="paints" alt="일곱 가지 차체색을 한 대에 나누어 칠한 Lexus ES 500e의 옆모습" sizes={FULL} shape="wide" />
+            <ul aria-label="차체색">
+              {PAINTS.map((name) => <li key={name}>{name}</li>)}
+            </ul>
+          </div>
+
+          <div className="inset">
+            <Picture file="driver" alt="운전석에서 본 Lexus ES 500e의 실내" caption="운전석" sizes="92vw" shape="wide" />
+          </div>
+          <div className="halves inset">
+            <Picture file="console" alt="Lexus ES 500e의 센터 콘솔과 화면" caption="센터 콘솔" sizes={HALF} shape="tall" />
+            <Picture file="back" alt="뒷좌석에서 본 Lexus ES 500e의 실내" caption="뒷좌석" sizes={HALF} shape="tall" />
+          </div>
+        </article>
+
+        <section id="services" className="halves intro">
+          <h2>하는 일</h2>
+          <div className="halves lists">
+            {SERVICES.map((s) => (
+              <div key={s.name}>
+                <h3>{s.name}</h3>
+                <ul>{s.items.map((item) => <li key={item}>{item}</li>)}</ul>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* About Section */}
-      <section id="about" className="py-20 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+        <section id="contact" className="stage">
+          <div className="view">
+            <Image src="/cars/studio-rear.webp" alt="후미등을 켠 소닉 코퍼 색 Lexus ES 500e의 후면" fill quality={100} sizes="(max-aspect-ratio: 1/1) 250vw, 100vw" />
+          </div>
+          <div className="words">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                Why Choose <span className="text-amber-400">Golden</span><span className="text-white">labs</span>?
-              </h2>
-              <p className="text-slate-400 mb-6 leading-relaxed">
-                We are a team of passionate developers committed to delivering high-quality software solutions.
-                Our expertise spans across web, mobile, and cloud technologies.
-              </p>
-              <ul className="space-y-4">
-                {[
-                  "Expert team with years of experience",
-                  "Agile development methodology",
-                  "Transparent communication",
-                  "On-time delivery guaranteed",
-                ].map((item, index) => (
-                  <li key={index} className="flex items-center gap-3">
-                    <span className="text-cyan-400">✓</span>
-                    <span className="text-slate-300">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { number: "50+", label: "Projects Delivered" },
-                { number: "30+", label: "Happy Clients" },
-                { number: "5+", label: "Years Experience" },
-                { number: "24/7", label: "Support" },
-              ].map((stat, index) => (
-                <div
-                  key={index}
-                  className="p-6 rounded-xl bg-slate-800/50 border border-slate-700 text-center"
-                >
-                  <div className="text-3xl font-bold text-cyan-400 mb-1">{stat.number}</div>
-                  <div className="text-sm text-slate-400">{stat.label}</div>
-                </div>
-              ))}
+              <h2>문의</h2>
+              <a className="mail" href={`mailto:${MAIL}`}>{MAIL}</a>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* Contact Section */}
-      <section id="contact" className="py-20 px-6 bg-slate-900/50">
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Let&apos;s Work Together</h2>
-          <p className="text-slate-400 mb-8">
-            Ready to start your next project? Get in touch with us today.
-          </p>
-          <a
-            href="mailto:hello@goldenlabs.dev"
-            className="inline-block px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-lg transition text-lg"
-          >
-            hello@goldenlabs.dev
-          </a>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="py-8 px-6 border-t border-slate-800">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="font-bold">
-            <span className="text-amber-400">Golden</span>
-            <span className="text-white">labs</span>
-          </div>
-          <p className="text-slate-500 text-sm">
-            © {new Date().getFullYear()} Goldenlabs. All rights reserved.
-          </p>
-        </div>
+      <footer>
+        <p>© 2026 Goldenlabs</p>
+        <p>골든랩이 직접 모델링한 웹 쇼룸 화면입니다. 렉서스 공식 페이지가 아닙니다. Lexus는 Toyota Motor Corporation의 상표입니다.</p>
       </footer>
-    </div>
+    </>
   );
 }

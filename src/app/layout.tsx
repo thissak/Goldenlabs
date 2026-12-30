@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const suit = localFont({
+  src: "./fonts/SUIT-Variable.woff2",
+  weight: "100 900",
+  display: "swap",
+  variable: "--font-suit",
 });
 
 export const metadata: Metadata = {
-  title: "Goldenlabs - Software Development",
-  description: "We craft innovative software solutions that transform your ideas into powerful, scalable applications.",
+  title: "골든랩 Goldenlabs",
+  description: "실시간 3D 웹 쇼룸, 웹 서비스, 모바일 앱, 클라우드 구축과 운영. Lexus ES 500e 웹 쇼룸을 볼 수 있습니다.",
 };
 
 export default function RootLayout({
@@ -23,12 +20,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+    <html lang="ko" className={suit.variable}>
+      <body>{children}</body>
     </html>
   );
 }
